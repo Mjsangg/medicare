@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare - Register Patient</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+  <script src="/js/navbar.js"></script>
+  <script src="/js/navbar-template.js"></script>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <div class="page-header">
+      <h1>Register New Patient</h1>
+      <p>Fill in the details to admit a new patient</p>
+    </div>
+
+    <div class="card">
+      <h2>Patient Information</h2>
+
+      <div id="alert" class="alert"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" placeholder="e.g. John Doe" />
+        </div>
+        <div class="form-group">
+          <label for="age">Age *</label>
+          <input type="number" id="age" placeholder="e.g. 35" min="0" max="150" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="gender">Gender *</label>
+          <select id="gender">
+            <option value="">-- Select Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="text" id="phone" placeholder="e.g. 9876543210" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address *</label>
+        <input type="text" id="address" placeholder="e.g. 123 Main Street, City" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="disease">Disease / Diagnosis *</label>
+          <input type="text" id="disease" placeholder="e.g. Fever, Fracture" />
+        </div>
+        <div class="form-group">
+          <label for="doctor">Assigned Doctor *</label>
+          <input type="text" id="doctor" placeholder="e.g. Dr. Smith" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ward">Ward *</label>
+        <select id="ward">
+          <option value="">-- Select Ward --</option>
+          <option value="General Ward">General Ward</option>
+          <option value="ICU">ICU</option>
+          <option value="Emergency">Emergency</option>
+          <option value="Pediatric">Pediatric</option>
+          <option value="Maternity">Maternity</option>
+          <option value="Surgical">Surgical</option>
+          <option value="Orthopedic">Orthopedic</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" onclick="registerPatient()">Register Patient</button>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      await checkSession();
+      renderNavbar('register');
+      document.getElementById('mainContent').style.display = 'block';
+    })();
+
+    async function registerPatient() {
+      const fields = ['name', 'age', 'gender', 'phone', 'address', 'disease', 'doctor', 'ward'];
+      const data = {};
+      const alertEl = document.getElementById('alert');
+
+      alertEl.className = 'alert';
+
+      for (let f of fields) {
+        data[f] = document.getElementById(f).value.trim();
+        if (!data[f]) {
+          alertEl.className = 'alert alert-error show';
+          alertEl.textContent = 'Please fill in all required fields.';
+          return;
+        }
+      }
+
+      try {
+        const res = await fetch('/api/patients/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          alertEl.className = 'alert alert-success show';
+          alertEl.textContent = 'Patient registered successfully!';
+          // Clear form
+          fields.forEach(f => {
+            const el = document.getElementById(f);
+            if (el.tagName === 'SELECT') el.value = '';
+            else el.value = '';
+          });
+        } else {
+          alertEl.className = 'alert alert-error show';
+          alertEl.textContent = result.message;
+        }
+      } catch (e) {
+        alertEl.className = 'alert alert-error show';
+        alertEl.textContent = 'Server error. Please try again.';
+      }
+    }
+  </script>
+</body>
+</html>

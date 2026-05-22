@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare - Patient Records</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+  <script src="/js/navbar.js"></script>
+  <script src="/js/navbar-template.js"></script>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <div class="page-header">
+      <h1>Patient Records</h1>
+      <p>All registered patients in the system</p>
+    </div>
+
+    <div class="card">
+      <h2>All Patients</h2>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by name, doctor, or disease..." oninput="filterTable()" />
+      </div>
+
+      <div style="margin-bottom:10px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="filterByStatus('all')" id="btn-all" style="background:#1a6b8a;color:white;">All</button>
+        <button class="btn btn-sm" onclick="filterByStatus('Admitted')" id="btn-admitted" style="background:#eee;color:#333;">Admitted</button>
+        <button class="btn btn-sm" onclick="filterByStatus('Discharged')" id="btn-discharged" style="background:#eee;color:#333;">Discharged</button>
+      </div>
+
+      <div id="alert" class="alert"></div>
+
+      <div class="table-wrapper">
+        <table id="patientTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Disease</th>
+              <th>Doctor</th>
+              <th>Ward</th>
+              <th>Admit Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="9" style="text-align:center;padding:30px;color:#aaa;">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allPatients = [];
+    let currentStatusFilter = 'all';
+
+    (async () => {
+      await checkSession();
+      renderNavbar('records');
+      document.getElementById('mainContent').style.display = 'block';
+      loadPatients();
+    })();
+
+    async function loadPatients() {
+      try {
+        const res = await fetch('/api/patients/all');
+        const data = await res.json();
+
+        if (data.success) {
+          allPatients = data.patients;
+          renderTable(allPatients);
+        } else {
+          showAlert('error', data.message);
+        }
+      } catch (e) {
+        showAlert('error', 'Failed to load patients.');
+      }
+    }
+
+    function renderTable(patients) {
+      const tbody = document.getElementById('tableBody');
+
+      if (patients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px;color:#aaa;">No patients found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = patients.map((p, i) => {
+        const admitDate = new Date(p.admitDate).toLocaleDateString('en-IN');
+        const badgeClass = p.status === 'Admitted' ? 'badge-admitted' : 'badge-discharged';
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.age}</td>
+            <td>${p.gender}</td>
+            <td>${p.disease}</td>
+            <td>${p.doctor}</td>
+            <td>${p.ward}</td>
+            <td>${admitDate}</td>
+            <td><span class="badge ${badgeClass}">${p.status}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterTable() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = allPatients;
+
+      if (currentStatusFilter !== 'all') {
+        filtered = filtered.filter(p => p.status === currentStatusFilter);
+      }
+
+      filtered = filtered.filter(p =>
+        p.name.toLowerCase().includes(query) ||
+        p.doctor.toLowerCase().includes(query) ||
+        p.disease.toLowerCase().includes(query)
+      );
+
+      renderTable(filtered);
+    }
+
+    function filterByStatus(status) {
+      currentStatusFilter = status;
+
+      // Update button styles
+      ['all', 'admitted', 'discharged'].forEach(s => {
+        const btn = document.getElementById('btn-' + s);
+        btn.style.background = '#eee';
+        btn.style.color = '#333';
+      });
+      document.getElementById('btn-' + status.toLowerCase()).style.background = '#1a6b8a';
+      document.getElementById('btn-' + status.toLowerCase()).style.color = 'white';
+
+      filterTable();
+    }
+
+    function showAlert(type, msg) {
+      const el = document.getElementById('alert');
+      el.className = `alert alert-${type} show`;
+      el.textContent = msg;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare - Home</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+  <script src="/js/navbar.js"></script>
+  <script src="/js/navbar-template.js"></script>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <div class="welcome-banner">
+      <h1>Welcome to MediCare 🏥</h1>
+      <p>Hospital Management System — Manage patients efficiently</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalPatients">—</div>
+        <div class="stat-label">Total Patients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="admittedCount">—</div>
+        <div class="stat-label">Currently Admitted</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="dischargedCount">—</div>
+        <div class="stat-label">Discharged</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Actions</h2>
+      <div class="quick-links">
+        <a href="/pages/register.html" class="quick-link-card">
+          <div class="icon">➕</div>
+          <div>
+            <h3>Register Patient</h3>
+            <p>Add a new patient to the system</p>
+          </div>
+        </a>
+        <a href="/pages/records.html" class="quick-link-card">
+          <div class="icon">📋</div>
+          <div>
+            <h3>View Records</h3>
+            <p>See all patient records</p>
+          </div>
+        </a>
+        <a href="/pages/discharge.html" class="quick-link-card">
+          <div class="icon">🏠</div>
+          <div>
+            <h3>Discharge Patient</h3>
+            <p>Mark a patient as discharged</p>
+          </div>
+        </a>
+        <a href="/pages/about.html" class="quick-link-card">
+          <div class="icon">ℹ️</div>
+          <div>
+            <h3>About MediCare</h3>
+            <p>Hospital history and objectives</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // On page load: check session, render navbar, load stats
+    (async () => {
+      await checkSession();
+      renderNavbar('home');
+      document.getElementById('mainContent').style.display = 'block';
+      loadStats();
+    })();
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/patients/all');
+        const data = await res.json();
+        if (data.success) {
+          const all = data.patients;
+          const admitted = all.filter(p => p.status === 'Admitted').length;
+          const discharged = all.filter(p => p.status === 'Discharged').length;
+          document.getElementById('totalPatients').textContent = all.length;
+          document.getElementById('admittedCount').textContent = admitted;
+          document.getElementById('dischargedCount').textContent = discharged;
+        }
+      } catch (e) {
+        console.error('Could not load stats');
+      }
+    }
+  </script>
+</body>
+</html>

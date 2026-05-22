@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare - About</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+
+  <script src="/js/navbar.js"></script>
+  <script src="/js/navbar-template.js"></script>
+
+  <div class="container" id="mainContent" style="display:none;">
+    <div class="page-header">
+      <h1>About MediCare</h1>
+      <p>Our story, mission, and values</p>
+    </div>
+
+    <div class="card">
+      <h2>🏥 Hospital History</h2>
+
+      <div class="about-section">
+        <h3>Our Beginning</h3>
+        <p>
+          MediCare Hospital was founded in 1985 by Dr. Ramesh Sharma with a vision to provide
+          quality healthcare to every individual regardless of their background. Starting as a
+          small 20-bed clinic in the heart of the city, MediCare has grown into a full-fledged
+          multi-specialty hospital serving thousands of patients every year.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>Growth Over the Years</h3>
+        <p>
+          Over the decades, MediCare expanded its infrastructure and services. In 1995, a
+          new surgical wing was added. In 2005, the hospital established an ICU and emergency
+          unit equipped with modern life-support systems. By 2015, MediCare had grown to over
+          300 beds with specializations in cardiology, orthopedics, pediatrics, neurology, and more.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h3>Today</h3>
+        <p>
+          Today, MediCare is recognized as one of the most trusted hospitals in the region,
+          with a team of over 150 doctors, 400 nurses, and 600 support staff. We have served
+          more than 5 lakh patients and continue to put compassion, expertise, and technology
+          at the forefront of patient care.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Our Objectives</h2>
+      <ul class="objective-list">
+        <li>Provide high-quality, affordable medical care to all patients regardless of financial status.</li>
+        <li>Maintain world-class hygiene, safety, and infection control standards across all wards.</li>
+        <li>Ensure timely diagnosis and treatment with the help of experienced medical professionals.</li>
+        <li>Use modern technology and data management to improve patient outcomes.</li>
+        <li>Train and develop the next generation of healthcare professionals.</li>
+        <li>Continuously upgrade medical equipment and adopt best practices from global healthcare.</li>
+        <li>Promote preventive healthcare through awareness programs and community outreach.</li>
+        <li>Maintain transparency, ethics, and dignity in all patient interactions.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📞 Contact Information</h2>
+      <div class="about-section">
+        <p><strong>Address:</strong> 45, Health Avenue, Central District, City — 600001</p>
+        <br/>
+        <p><strong>Phone:</strong> +91 44 2345 6789</p>
+        <br/>
+        <p><strong>Email:</strong> info@medicare-hospital.com</p>
+        <br/>
+        <p><strong>Emergency:</strong> 108 / +91 44 2345 9999 (24/7)</p>
+        <br/>
+        <p><strong>Working Hours:</strong> OPD — Mon to Sat, 8:00 AM to 8:00 PM | Emergency — 24/7</p>
+      </div>
+    </div>
+
+    <div class="card" style="background: linear-gradient(135deg, #1a6b8a, #48b0d0); color:white;">
+      <h2 style="color:white; border-color: rgba(255,255,255,0.3);">Our Mission</h2>
+      <p style="line-height:1.8; font-size:15px; opacity:0.95;">
+        "To heal with compassion, treat with excellence, and serve with integrity —
+        making quality healthcare accessible to everyone who walks through our doors."
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (async () => {
+      await checkSession();
+      renderNavbar('about');
+      document.getElementById('mainContent').style.display = 'block';
+    })();
+  </script>
+</body>
+</html>

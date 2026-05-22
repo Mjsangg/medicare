@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare - Login</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-box">
+      <div class="logo-top">
+        <h1>Medi<span>Care</span></h1>
+        <p>Hospital Management System</p>
+      </div>
+
+      <h2>Login to your account</h2>
+
+      <div id="alert" class="alert"></div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter your username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" />
+      </div>
+
+      <button class="btn btn-primary" onclick="login()">Login</button>
+
+      <div class="auth-link">
+        Don't have an account? <a href="/pages/signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const alert = document.getElementById('alert');
+
+      alert.className = 'alert';
+      alert.textContent = '';
+
+      if (!username || !password) {
+        alert.className = 'alert alert-error show';
+        alert.textContent = 'Please fill in all fields.';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert.className = 'alert alert-success show';
+          alert.textContent = 'Login successful! Redirecting...';
+          setTimeout(() => {
+            window.location.href = '/pages/home.html';
+          }, 800);
+        } else {
+          alert.className = 'alert alert-error show';
+          alert.textContent = data.message;
+        }
+      } catch (e) {
+        alert.className = 'alert alert-error show';
+        alert.textContent = 'Connection error. Is the server running?';
+      }
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') login();
+    });
+  </script>
+</body>
+</html>

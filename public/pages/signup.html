@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare - Sign Up</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-box">
+      <div class="logo-top">
+        <h1>Medi<span>Care</span></h1>
+        <p>Hospital Management System</p>
+      </div>
+
+      <h2>Create an account</h2>
+
+      <div id="alert" class="alert"></div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Choose a username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Choose a password (min 4 chars)" />
+      </div>
+
+      <div class="form-group">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" placeholder="Re-enter your password" />
+      </div>
+
+      <button class="btn btn-primary" onclick="signup()">Create Account</button>
+
+      <div class="auth-link">
+        Already have an account? <a href="/pages/login.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function signup() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const confirm = document.getElementById('confirm').value.trim();
+      const alert = document.getElementById('alert');
+
+      alert.className = 'alert';
+      alert.textContent = '';
+
+      if (!username || !password || !confirm) {
+        alert.className = 'alert alert-error show';
+        alert.textContent = 'Please fill in all fields.';
+        return;
+      }
+
+      if (password !== confirm) {
+        alert.className = 'alert alert-error show';
+        alert.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      if (password.length < 4) {
+        alert.className = 'alert alert-error show';
+        alert.textContent = 'Password must be at least 4 characters.';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert.className = 'alert alert-success show';
+          alert.textContent = 'Account created! Redirecting to login...';
+          setTimeout(() => {
+            window.location.href = '/pages/login.html';
+          }, 1200);
+        } else {
+          alert.className = 'alert alert-error show';
+          alert.textContent = data.message;
+        }
+      } catch (e) {
+        alert.className = 'alert alert-error show';
+        alert.textContent = 'Connection error. Is the server running?';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') signup();
+    });
+  </script>
+</body>
+</html>
