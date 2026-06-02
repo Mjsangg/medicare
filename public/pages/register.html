@@ -118,7 +118,7 @@
         if (result.success) {
           alertEl.className = 'alert alert-success show';
           alertEl.textContent = 'Patient registered successfully!';
-          // Clear form
+          
           fields.forEach(f => {
             const el = document.getElementById(f);
             if (el.tagName === 'SELECT') el.value = '';

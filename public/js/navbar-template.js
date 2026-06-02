@@ -1,5 +1,4 @@
-// public/js/navbar-template.js
-// This renders the navbar into any page that includes it
+
 
 function renderNavbar(activePage) {
   const pages = [

@@ -1,11 +1,10 @@
-// public/js/navbar.js
-// Hamburger menu toggle
+
 function toggleMenu() {
   const navLinks = document.getElementById('navLinks');
   navLinks.classList.toggle('open');
 }
 
-// Check if user is logged in, redirect if not
+
 async function checkSession() {
   try {
     const res = await fetch('/api/auth/check-session');
@@ -21,7 +20,7 @@ async function checkSession() {
   }
 }
 
-// Logout
+
 function logout() {
   window.location.href = '/api/auth/logout';
 }

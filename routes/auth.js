@@ -1,9 +1,9 @@
-// routes/auth.js
+
 const express = require('express');
 const router = express.Router();
 const User = require('../models/User');
 
-// Signup
+
 router.post('/signup', async (req, res) => {
   const { username, password } = req.body;
 
@@ -16,13 +16,13 @@ router.post('/signup', async (req, res) => {
   }
 
   try {
-    // Check if username already exists
+    
     const existingUser = await User.findOne({ username: username });
     if (existingUser) {
       return res.json({ success: false, message: 'Username already taken' });
     }
 
-    // Save new user (plain password - beginner friendly)
+    
     const newUser = new User({ username, password });
     await newUser.save();
 
@@ -32,7 +32,7 @@ router.post('/signup', async (req, res) => {
   }
 });
 
-// Login
+
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
 
@@ -47,7 +47,7 @@ router.post('/login', async (req, res) => {
       return res.json({ success: false, message: 'Username not found' });
     }
 
-    // Simple password check
+    
     if (user.password === password) {
       req.session.user = { username: user.username, id: user._id };
       return res.json({ success: true, message: 'Login successful' });
@@ -59,13 +59,13 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Logout
+
 router.get('/logout', (req, res) => {
   req.session.destroy();
   res.redirect('/pages/login.html');
 });
 
-// Check session
+
 router.get('/check-session', (req, res) => {
   if (req.session.user) {
     res.json({ loggedIn: true, username: req.session.user.username });

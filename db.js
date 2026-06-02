@@ -1,4 +1,4 @@
-// db.js - MongoDB Connection
+
 const mongoose = require('mongoose');
 
 const connectDB = async () => {

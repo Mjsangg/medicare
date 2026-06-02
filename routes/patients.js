@@ -1,9 +1,9 @@
-// routes/patients.js
+
 const express = require('express');
 const router = express.Router();
 const Patient = require('../models/Patient');
 
-// Middleware to check if user is logged in
+
 function requireLogin(req, res, next) {
   if (req.session.user) {
     next();
@@ -12,7 +12,7 @@ function requireLogin(req, res, next) {
   }
 }
 
-// Register a new patient
+
 router.post('/register', requireLogin, async (req, res) => {
   const { name, age, gender, phone, address, disease, doctor, ward } = req.body;
 
@@ -29,7 +29,7 @@ router.post('/register', requireLogin, async (req, res) => {
   }
 });
 
-// Get all patients
+
 router.get('/all', requireLogin, async (req, res) => {
   try {
     const patients = await Patient.find().sort({ admitDate: -1 });
@@ -39,7 +39,7 @@ router.get('/all', requireLogin, async (req, res) => {
   }
 });
 
-// Discharge a patient
+
 router.post('/discharge/:id', requireLogin, async (req, res) => {
   try {
     const patient = await Patient.findById(req.params.id);
@@ -62,7 +62,7 @@ router.post('/discharge/:id', requireLogin, async (req, res) => {
   }
 });
 
-// Get admitted patients only
+
 router.get('/admitted', requireLogin, async (req, res) => {
   try {
     const patients = await Patient.find({ status: 'Admitted' }).sort({ admitDate: -1 });
